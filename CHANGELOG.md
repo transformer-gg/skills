@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.6 (2026-12-07)
+
+- Brand skill: send approved brand totals as brandTotalUsd and say they can round by a cent (#3114)
+
 ## v1.1.5 (2026-12-07)
 
 - Brand skill: confirm the exact brand charge, don't assume the default fee (#3113)
