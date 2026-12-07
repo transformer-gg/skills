@@ -1,7 +1,7 @@
 ---
 name: transformer-brand
 description: Run paid X (Twitter) creator partnerships for a brand on Transformer (transformer.gg) through its MCP server. Use when the user wants to find X creators or influencers for their brand, send them paid offers, track offers, handle creator counter-offers, approve creators' posts or see what they've spent. Never sends an offer or moves money without the user's explicit confirmation in the chat.
-version: 1.1.4
+version: 1.1.5
 author: Transformer (transformer.gg)
 license: MIT
 metadata:
@@ -22,7 +22,10 @@ the post. Sending is free: the brand's saved card is charged only when a creator
   `send_offers`, `create_offer`, `create_offers_bulk`, `send_brief_offers`, `approve_drafts`, `accept_counter`,
   `counter_offer`, `decline_counter`, `cancel_offer`, `open_dispute`, `pay_offers` and `request_funding`. Show the user
   exactly what will happen (creators, prices, ask, how long the offer is good for) and wait for a clear "yes" in the
-  chat. A yes for one batch doesn't carry over to the next.
+  chat. Before the yes, the user must see what the brand will be charged for each offer and for the batch, not only
+  what the creator gets. Don't work that out by adding a fee yourself: fees can vary. If the server hasn't given you
+  the brand's charge for an offer, agree a brand total with the user and send that exact amount (see Send offers).
+  A yes for one batch doesn't carry over to the next.
 - **Offers are binding.** If the creator accepts before it expires, the card is charged automatically. Say so before the
   first send, and pass `acknowledgeBinding: true` only after the user has agreed.
 - Only contact creators through Transformer. Don't DM, email or tag them yourself.
@@ -69,8 +72,14 @@ Show the user a short list (handle, followers, why they fit, price) and let them
 1. Agree with the user on: the link (`url`), the ask for each creator, the price and how long the offer is good for
    (`expiresInDays`: 3, 7, 10 or 14; default 7).
 2. To use each creator's usual price, leave out `priceUsd`. The first call returns `409 price_confirmation_required`
-   listing the prices. Show them, get a yes, then send again with `acceptUsualPrice: true` and each item's
-   `expectedPriceUsd` (`409 price_changed` means a price moved: show the new one and ask again).
+   listing the prices. For usual-price items those are what the creator gets; the brand is charged more, because
+   Transformer's fee goes on top (at the default fee a $50 rate costs the brand $62.50, but fees can differ). Items
+   where you passed `priceUsd` are already brand totals, so the response's `totalUsd` can mix the two and isn't the
+   charge. If the response doesn't give each item's brand charge, don't guess it: tell the user the default-fee
+   estimate, agree an exact brand total per creator, and send those items with `priceUsd` set to that brand total
+   (`priceUsd` is what the brand pays; an offer's `payoutUsd` is the brand's total too). Otherwise show the
+   confirmed brand charge per item and for the batch, get a yes, then send again with `acceptUsualPrice: true` and
+   each item's `expectedPriceUsd` (`409 price_changed` means a price moved: show the new one and ask again).
 3. Call `send_offers` with `url` and `items` (each `{ profileId or creator: "@handle", ask, priceUsd?, expiresInDays? }`).
    Other answers: `409 binding_ack_required` (explain, get a yes, resend with `acknowledgeBinding: true`) and
    `409 payment_overdue` (an earlier accepted offer wasn't paid in time; new offers and counters are paused until the

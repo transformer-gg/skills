@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.5 (2026-12-07)
+
+- Brand skill: confirm the exact brand charge, don't assume the default fee (#3113)
+- Brand skill: show the brand's total, fee included, before sending offers (#3112)
+
 ## v1.1.4 (2026-11-27)
 
 - content(growth): rename influencer value to creator score across blog, llms, skills, scripts and docs (#1673)

@@ -1,7 +1,7 @@
 ---
 name: transformer-creator
 description: Manage a creator's paid X (Twitter) brand deals on Transformer (transformer.gg) through its MCP server. Use when an X creator wants to see their offers, set their usual price, accept, decline or counter an offer, submit the post they published, check their balance or request a payout. Never accepts, counters, declines or requests a payout without the creator's explicit confirmation in the chat.
-version: 1.1.4
+version: 1.1.5
 author: Transformer (transformer.gg)
 license: MIT
 metadata:
